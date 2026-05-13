@@ -1,14 +1,18 @@
+import os
 import math
 import vertexai
 from vertexai.preview.language_models import TextEmbeddingModel
 from vertexai.generative_models import GenerativeModel
 from google.cloud import storage
 
-# ---------------- CONFIG ----------------
-PROJECT_ID = ""
-LOCATION = ""
-BUCKET_NAME = ""
-# ---------------------------------------
+# Configuration from environment variables
+PROJECT_ID = os.getenv("PROJECT_ID")
+LOCATION = os.getenv("LOCATION", "us-central1")
+BUCKET_NAME = os.getenv("BUCKET_NAME")
+
+# Validate required configuration
+if not PROJECT_ID or not BUCKET_NAME:
+    raise ValueError("❌ Please set PROJECT_ID and BUCKET_NAME environment variables")
 
 # Init Vertex AI
 vertexai.init(project=PROJECT_ID, location=LOCATION)

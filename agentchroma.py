@@ -18,9 +18,9 @@ from google.cloud import texttospeech
 # =========================================================
 
 # Use Environment Variables
-PROJECT_ID = os.getenv("PROJECT_ID")
-LOCATION = "us-central1"
-BUCKET_NAME = os.getenv("BUCKET_NAME")
+PROJECT_ID = os.getenv("PROJECT_ID", "ciecai-training-11052026")
+LOCATION = os.getenv("LOCATION", "us-central1")
+BUCKET_NAME = os.getenv("BUCKET_NAME", "ciec-adk-demo-12052026")
 
 # Gmail Credentials
 EMAIL = os.getenv("EMAIL")

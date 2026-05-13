@@ -13,10 +13,13 @@ from scipy.io.wavfile import write
 from google.cloud import speech
 from google.cloud import texttospeech
 
-# ---------------- CONFIG ----------------
-PROJECT_ID = ""
-LOCATION = " "
-BUCKET_NAME = ""
+# Configuration from environment variables
+import os
+PROJECT_ID = os.getenv("PROJECT_ID", "ciecai-training-11052026")
+LOCATION = os.getenv("LOCATION", "us-central1")
+BUCKET_NAME = os.getenv("BUCKET_NAME", "ciec-adk-demo-12052026")
+EMAIL = os.getenv("EMAIL")
+APP_PASSWORD = os.getenv("APP_PASSWORD")
 
 vertexai.init(project=PROJECT_ID, location=LOCATION)
 
@@ -76,7 +79,7 @@ def retrieve_docs(query, k=5):
 # ---------------- EMAIL TOOL ----------------
 def send_email(subject, body, to_email):
     try:
-        sender_email = ""
+        sender_email = os.getenv("jackchem2003@gmail.com")
         app_password = ""  # remove spaces
 
         msg = MIMEText(body)

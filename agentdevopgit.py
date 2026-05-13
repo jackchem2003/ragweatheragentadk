@@ -4,10 +4,11 @@ from vertexai.preview.language_models import TextEmbeddingModel
 from vertexai.generative_models import GenerativeModel
 from google.cloud import storage
 
-# ---------------- CONFIG ----------------
-PROJECT_ID = ""
-LOCATION = ""
-BUCKET_NAME = ""
+# Configuration from environment variables
+import os
+PROJECT_ID = os.getenv("PROJECT_ID", "ciecai-training-11052026")
+LOCATION = os.getenv("LOCATION", "us-central1")
+BUCKET_NAME = os.getenv("BUCKET_NAME", "ciec-adk-demo-12052026")
 
 vertexai.init(project=PROJECT_ID, location=LOCATION)
 
