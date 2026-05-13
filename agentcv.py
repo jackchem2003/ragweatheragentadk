@@ -50,11 +50,11 @@ from vertexai.generative_models import (
 # export APP_PASSWORD=your_app_password
 # export GOOGLE_APPLICATION_CREDENTIALS=credentials.json
 
-PROJECT_ID = os.getenv("PROJECT_ID")
+PROJECT_ID = os.getenv("ciecai-training-11052026")
 LOCATION = os.getenv("LOCATION", "us-central1")
-BUCKET_NAME = os.getenv("BUCKET_NAME")
+BUCKET_NAME = "ciec-adk-demo-12052026"
 
-EMAIL = os.getenv("EMAIL")
+EMAIL = os.getenv("jackchem2003@gmail.com")
 APP_PASSWORD = os.getenv("APP_PASSWORD")
 
 # =========================================================
